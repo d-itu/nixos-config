@@ -301,5 +301,35 @@
     };
   };
 
+  terminal.colors = {
+    ansi = [
+      "#31303c"
+      "#d55e69"
+      "#a0b049"
+      "#d7a868"
+      "#6c8ebf"
+      "#9e82c9"
+      "#73af9c"
+      "#d0c8ce"
+
+      "#7c7a80"
+      "#e9948f"
+      "#c0d461"
+      "#fad791"
+      "#9ab9e1"
+      "#c3a6e9"
+      "#9ac2b8"
+      "#f0ecea"
+    ];
+    opacity = 0.71;
+    cursor = "#d4d6e9";
+    foreground = "#dee2e5";
+    background = "#1e1c22";
+    selection = {
+      foreground = "#efe2ca";
+      background = "#4f405a";
+    };
+  };
+
   sops.age.sshKeyPaths = [ "${config.home.homeDirectory}/.ssh/id_ed25519" ];
 }

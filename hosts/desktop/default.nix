@@ -3,6 +3,12 @@
 
   services.openssh.enable = true;
 
+  home-manager.sharedModules = [
+    {
+      xdg.terminal-exec.settings.default = [ "com.mitchellh.ghostty.desktop" ];
+    }
+  ];
+
   hardware.nvidia = {
     open = true;
   };
