@@ -225,8 +225,8 @@
     less = {
       enable = true;
       options = {
-        mouse = true;
         emouse = "all";
+        chop-long-lines = true;
         use-color = true;
         no-vbell = true;
         SILENT = true;
