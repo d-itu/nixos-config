@@ -11,6 +11,7 @@
       python3
       luajit
       tree-sitter
+      file
       zip
       unzip
       tokei
@@ -25,6 +26,8 @@
       uv
       ty
       ruff
+      poppler-utils
+      pdfgrep
       drift-player
 
       # gui
