@@ -125,6 +125,7 @@
             pi-apply-patch = callPackage ./pkgs/pi-apply-patch.nix { };
             pi-formula = callPackage ./pkgs/pi-formula.nix { };
             pi-math = callPackage ./pkgs/pi-math.nix { };
+            pi-subagents = callPackage ./pkgs/pi-subagents.nix { };
             qogir-cursors = callPackage ./pkgs/qogir-cursors.nix { };
             sometimes = callPackage ./pkgs/sometimes.nix { src = sometimes; };
             drift = callPackage ./pkgs/drift.nix { src = drift; };
@@ -212,6 +213,7 @@
               pi-apply-patch
               pi-formula
               pi-math
+              pi-subagents
               ;
             remote_pi = localPackages.remote_pi-extension;
           };

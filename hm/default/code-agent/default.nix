@@ -23,6 +23,7 @@ let
     pi-web-access
     pi-apply-patch
     pi-math
+    pi-subagents
   ];
 in
 {
