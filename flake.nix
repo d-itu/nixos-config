@@ -126,6 +126,7 @@
             qogir-cursors = callPackage ./pkgs/qogir-cursors.nix { };
             sometimes = callPackage ./pkgs/sometimes.nix { src = sometimes; };
             drift = callPackage ./pkgs/drift.nix { src = drift; };
+            bunModules = callPackage ./pkgs/bunModules.nix { };
             mkNoctaliaPlugin = callPackage ./pkgs/mkNoctaliaPlugin.nix { };
             remote_pi-extension = callPackage ./pkgs/remote_pi-extension.nix {
               src = "${remote_pi}/pi-extension";
