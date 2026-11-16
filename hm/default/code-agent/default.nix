@@ -22,7 +22,7 @@ let
   plugins = with pkgs.piPlugins; [
     pi-web-access
     pi-apply-patch
-    pi-formula
+    pi-math
   ];
 in
 {
