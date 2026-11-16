@@ -123,6 +123,7 @@
             };
             pi-web-access = callPackage ./pkgs/pi-web-access.nix { src = pi-web-access; };
             pi-apply-patch = callPackage ./pkgs/pi-apply-patch.nix { };
+            pi-formula = callPackage ./pkgs/pi-formula.nix { };
             qogir-cursors = callPackage ./pkgs/qogir-cursors.nix { };
             sometimes = callPackage ./pkgs/sometimes.nix { src = sometimes; };
             drift = callPackage ./pkgs/drift.nix { src = drift; };
@@ -205,7 +206,7 @@
             anaki = rustPkg localPackages.anaki;
           };
           piPlugins = {
-            inherit (localPackages) pi-web-access pi-apply-patch;
+            inherit (localPackages) pi-web-access pi-apply-patch pi-formula;
             remote_pi = localPackages.remote_pi-extension;
           };
           noctaliaPlugins = {
