@@ -183,7 +183,7 @@
                 "-Zunstable-options"
                 "-Cpanic=immediate-abort"
               ];
-              cargoBuildFlags = [
+              cargoBuildFlags = (attrs.cargoBuildFlags or [ ]) ++ [
                 "-Zbuild-std=core,std,alloc,panic_abort"
                 "-Zbuild-std-features="
               ];
