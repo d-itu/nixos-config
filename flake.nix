@@ -136,6 +136,8 @@
             };
             cockpit_server = callPackage ./pkgs/cockpit_server.nix { src = remote_pi; };
             anaki = callPackage ./pkgs/anaki.nix { };
+            vera20k-unwrapped = callPackage ./pkgs/vera20k-unwrapped.nix { };
+            vera20k = callPackage ./pkgs/vera20k.nix { };
           };
         in
         packages;
@@ -197,6 +199,9 @@
           snowflake-plymouth = snowflake-plymouth.packages.${prev.stdenv.hostPlatform.system}.default;
           inherit rustToolchain;
           sometimes = rustPkg localPackages.sometimes;
+          vera20k = localPackages.vera20k.override {
+            vera20k-unwrapped = rustPkg localPackages.vera20k-unwrapped;
+          };
           lua-format = rustPkg final.lua-format;
           blink-cmp-fuzzy = rustPkg final.blink-cmp-fuzzy;
           drift-player = localPackages.drift;

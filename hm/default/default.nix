@@ -16,6 +16,7 @@
     ./zen-browser
     ./sops
     ./ghostty
+    ./vera20k
   ];
   home.backupFileExtension = "backup";
   home.pointerCursor = {
