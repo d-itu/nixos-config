@@ -17,17 +17,6 @@
         terminal = lib.mkOption { type = font; };
         code = lib.mkOption { type = font; };
       };
-    cursor = {
-      package = lib.mkOption {
-        type = lib.types.package;
-      };
-      name = lib.mkOption {
-        type = lib.types.str;
-      };
-      size = lib.mkOption {
-        type = lib.types.int;
-      };
-    };
   };
   config = {
     fonts = {

@@ -18,13 +18,12 @@
     ./ghostty
     ./vera20k
   ];
-  home.backupFileExtension = "backup";
-  home.pointerCursor = {
-    enable = true;
-    inherit (osConfig.cursor) name package size;
-
-    gtk.enable = true;
-    x11.enable = true;
+  home = {
+    backupFileExtension = "backup";
+    pointerCursor = {
+      enable = true;
+      gtk.enable = true;
+    };
   };
   xdg = {
     mimeApps.enable = true;

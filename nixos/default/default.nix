@@ -8,7 +8,6 @@
   imports = [
     ./network
     ./users
-    ./default-options.nix
   ];
 
   home-manager = {
@@ -185,7 +184,6 @@
   cursor = {
     package = pkgs.qogir-cursors;
     name = "Qogir-cursors";
-    size = 24;
   };
 
   nixpkgs.config = {
