@@ -3,9 +3,6 @@ screenshot-path "~/screenshot/%Y%m%d-%Hh%Mm%Ssniri.png"
 
 input {
   keyboard {
-    xkb {
-      options "caps:swapescape"
-    }
     repeat-delay 220
     repeat-rate 48
   }

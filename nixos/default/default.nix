@@ -94,6 +94,21 @@
       };
     };
 
+    keyd = {
+      enable = true;
+      keyboards = {
+        default = {
+          ids = [ "*" ];
+          settings = {
+            main = {
+              capslock = "overload(control, esc)";
+              esc = "capslock";
+            };
+          };
+        };
+      };
+    };
+
     pipewire = {
       enable = true;
       pulse.enable = true;
