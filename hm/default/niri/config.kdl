@@ -274,7 +274,7 @@ window-rule {
   background-effect {
     blur true
     xray false
-    saturation 1.2
+    saturation 1.0
   }
   popups {
     background-effect {
@@ -348,10 +348,12 @@ layer-rule {
 layer-rule {
   background-effect {
     xray false
+    saturation 1.0
   }
   popups {
     background-effect {
       xray false
+      saturation 1.0
     }
   }
 }

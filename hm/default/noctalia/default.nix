@@ -1,7 +1,6 @@
 {
   pkgs,
   config,
-  osConfig,
   ...
 }:
 let
@@ -54,7 +53,7 @@ let
           id = "snowflake";
           entry = pkgs.writeText "widget.luau" ''
             function update()
-              barWidget.setImage("${snowflake_out}", true, 20)
+              barWidget.setImage("${config.programs.noctalia.settings.theme.templates.user.snowflake.output_path}", true, 20)
             end
           '';
         }
@@ -62,10 +61,10 @@ let
     };
   };
 
-  plugins = with pkgs.noctaliaPlugins; [ wallhaven ];
-  uid = toString osConfig.users.users.${config.home.username}.uid;
-  runtimeDir = "/run/user/${uid}";
-  snowflake_out = "${runtimeDir}/snowflake.svg";
+  plugins = with pkgs.noctaliaPlugins; [
+    wallhaven
+    lyrics
+  ];
   formatToml = pkgs.formats.toml { };
 in
 {
@@ -90,8 +89,8 @@ in
     // (
       plugins
       |> map (plugin: {
-        name = "noctalia/plugins/${plugin.pname}";
-        value.source = plugin + /share/noctalia/plugins/${plugin.pname};
+        name = "noctalia/plugins/${plugin.pluginName}";
+        value.source = plugin + /share/noctalia/plugins/${plugin.pluginName};
       })
       |> builtins.listToAttrs
     );
@@ -120,7 +119,8 @@ in
       plugins.enabled =
         map (
           plugin:
-          (plugin + /share/noctalia/plugins/${plugin.pname}/plugin.toml |> builtins.readFile |> fromTOML).id
+          (plugin + /share/noctalia/plugins/${plugin.pluginName}/plugin.toml |> builtins.readFile |> fromTOML)
+          .id
         ) plugins
         ++ pkgs.lib.mapAttrsToList (name: _: "local/${name}") localPlugins;
       plugin_settings = {
@@ -132,6 +132,7 @@ in
       theme = {
         mode = "auto";
         source = "wallpaper";
+        terminal_colors = "standard";
         templates = {
           builtin_ids = [
             "btop"
@@ -146,7 +147,7 @@ in
           user = {
             snowflake = {
               input_path = ./templates/snowflake.svg;
-              output_path = snowflake_out;
+              output_path = "${config.xdg.stateHome}/noctalia/snowflake.svg";
             };
             fcitx5 = {
               input_path = ./templates/fcitx5/theme.conf;
@@ -159,7 +160,10 @@ in
         };
       };
 
-      notification.background_opacity = 0.32;
+      notification = {
+        background_opacity = 0.32;
+        newest_on_edge = true;
+      };
 
       shell = {
         font_family = config.gtk.font.name;
@@ -221,7 +225,10 @@ in
           pill_scale = 0.7;
           show_labels = false;
         };
-        active_window.icon_size = 22;
+        active_window = {
+          icon_size = 22;
+          max_length = 420;
+        };
         media = {
           art_size = 90;
           capsule = true;
@@ -236,8 +243,8 @@ in
           scale = 0.9;
         };
         privacy.hide_inactive = true;
-        brightness.show_label = false;
-        volume.show_label = false;
+        brightness.peek = true;
+        volume.peek = true;
         "local/clock" = {
           type = "local/clock:clock";
           actions = {
@@ -245,6 +252,7 @@ in
             right = "panel-toggle control-center notifications";
           };
         };
+        tray.colorize_icons = true;
       };
 
       bar.default = {
@@ -276,15 +284,15 @@ in
         enabled = true;
         smart_auto_hide = true;
         launcher_position = "start";
-        background_opacity = 0.47;
+        background_opacity = 0.31;
         border_width = 0.5;
-        margin_edge = 6;
+        margin_edge = 11;
         reserve_space = false;
         radius = 22;
         inactive_opacity = 1.0;
         inactive_scale = 1.0;
         magnification_scale = 1.7;
-        shadow = false;
+        icon_shadow = true;
         show_dots = true;
         show_instance_count = false;
         pinned = [
@@ -296,6 +304,8 @@ in
       osd = {
         orientation = "vertical";
         position_vertical = "center_right";
+        background_opacity = 0.16;
+        border_width = 0.5;
       };
 
       audio.enable_overdrive = true;

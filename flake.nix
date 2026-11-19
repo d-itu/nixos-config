@@ -222,12 +222,20 @@
               ;
             remote_pi = localPackages.remote_pi-extension;
           };
-          noctaliaPlugins = {
-            wallhaven = localPackages.mkNoctaliaPlugin {
-              pname = "wallhaven";
-              src = "${noctalia-official-plugins}/wallhaven";
-            };
-          };
+          noctaliaPlugins =
+            map
+              (name: {
+                inherit name;
+                value = localPackages.mkNoctaliaPlugin {
+                  pluginName = name;
+                  src = "${noctalia-official-plugins}/${name}";
+                };
+              })
+              [
+                "lyrics"
+                "wallhaven"
+              ]
+            |> builtins.listToAttrs;
         };
       nixosModules = mkModules ./nixos;
       homeModules = mkModules ./hm;

@@ -9,6 +9,7 @@
   imports = [
     ./noctalia
     ./code-agent
+    ./kitty
     ./millennium
     ./yazi
     ./niri
@@ -204,10 +205,6 @@
           e = [ "edit" ];
         };
       };
-    };
-    kitty = {
-      font = osConfig.fonts.default.terminal;
-      extraConfig = builtins.readFile ./kitty/kitty.conf;
     };
     zathura = {
       options = {
