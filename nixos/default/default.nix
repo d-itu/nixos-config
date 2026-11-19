@@ -67,9 +67,6 @@
       "/share/xdg-desktop-portal"
     ];
     shellAliases = lib.mkForce { };
-    variables = {
-      EDITOR = "nvim";
-    };
   };
 
   services = {

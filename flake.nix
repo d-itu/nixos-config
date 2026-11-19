@@ -49,7 +49,10 @@
       url = "github:d-itu/flake-plymouth";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    papervim.url = "github:d-itu/papervim";
+    papervim = {
+      url = "git+file:///home/kamiduki/repo/lua/papervim?rev=ea3962dfb4acf3dcc64ee5f5dc5c4fe0db5101c4";
+      flake = false;
+    };
     pi-web-access = {
       url = "github:nicobailon/pi-web-access?rev=d47dc040552505e3b135d0136a0b15eaf4bdba52";
       flake = false;
@@ -113,9 +116,7 @@
     {
       packages.x86_64-linux =
         let
-          pkgs = import nixpkgs {
-            system = "x86_64-linux";
-          };
+          pkgs = import nixpkgs { system = "x86_64-linux"; };
           callPackage = pkgs.lib.callPackageWith (pkgs // packages);
           packages = {
             millennium-material-theme = callPackage ./pkgs/millennium-material-theme.nix {
@@ -138,6 +139,8 @@
             anaki = callPackage ./pkgs/anaki.nix { };
             vera20k-unwrapped = callPackage ./pkgs/vera20k-unwrapped.nix { };
             vera20k = callPackage ./pkgs/vera20k.nix { };
+            indentify-nvim = callPackage ./pkgs/indentify-nvim.nix { };
+            papervim = callPackage ./pkgs/papervim.nix { };
           };
         in
         packages;
@@ -205,12 +208,60 @@
           lua-format = rustPkg final.lua-format;
           blink-cmp-fuzzy = rustPkg final.blink-cmp-fuzzy;
           drift-player = localPackages.drift;
-          inherit (localPackages)
-            qogir-cursors
-            millennium-material-theme
-            ;
-          cockpit_server = localPackages.cockpit_server.override {
-            anaki = rustPkg localPackages.anaki;
+          inherit (localPackages) qogir-cursors millennium-material-theme papervim;
+          cockpit_server = localPackages.cockpit_server.override { anaki = rustPkg localPackages.anaki; };
+          vimPlugins = lib.recursiveUpdate final.vimPlugins {
+            papervim = final.vimUtils.buildVimPlugin {
+              pname = "papervim";
+              version = "0.1.0";
+              doCheck = false;
+              src = papervim;
+            };
+            blink-cmp = (final.vimPlugins.blink-cmp.override { inherit rustPlatform; }).overrideAttrs (attrs: {
+              passthru = attrs.passthru // {
+                blink-fuzzy-lib = attrs.passthru.blink-fuzzy-lib.overrideAttrs rustAttrs;
+              };
+            });
+            nvim-treesitter.parsers = {
+              nisba = final.neovimUtils.grammarToPlugin (
+                final.tree-sitter.buildGrammar rec {
+                  language = "nisba";
+                  version = "0.1.0";
+                  src = final.fetchFromGitHub {
+                    owner = "nisba-dev";
+                    repo = "tree-sitter-nisba";
+                    rev = "d156511baca5d6b55f224b57910470736b9e9d70";
+                    hash = "sha256-/q793gAqWKrU7VSzIbFlNsKXT1fhoNr7czqefPWHIss=";
+                  };
+                  generate = true;
+                  installQueries = false;
+                  passthru.associatedQuery = final.runCommand "queries-plugin" { } ''
+                    mkdir -p $out
+                    cp -r ${src}/nvim/queries $out
+                  '';
+                }
+              );
+              wgsl = final.neovimUtils.grammarToPlugin (
+                final.tree-sitter.buildGrammar rec {
+                  language = "wgsl";
+                  version = "0.1.0";
+                  src = final.fetchFromGitHub {
+                    owner = "d-itu";
+                    repo = "tree-sitter-wgsl";
+                    rev = "d4cd4083364036a4067a94da8522055c1ce6eb5f";
+                    hash = "sha256-jhHlbzaJnCpnBf5ua06GNOF9bknMTyUhdIisT/xQa54=";
+                  };
+                  generate = true;
+                  installQueries = false;
+                  passthru.associatedQuery = final.runCommand "queries-plugin" { } ''
+                    mkdir -p $out
+                    cp -r ${src}/nvim/queries $out
+                  '';
+                }
+              );
+
+            };
+            inherit (localPackages) indentify-nvim;
           };
           piPlugins = {
             inherit (localPackages)
@@ -253,7 +304,6 @@
                   millennium.overlays.default
                   rust-overlay.overlays.default
                   firefox-addons.overlays.default
-                  papervim.overlays.default
                   self.overlays.default
                 ];
                 home-manager.sharedModules = [

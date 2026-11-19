@@ -41,16 +41,9 @@
     };
     stateVersion = "26.05";
   };
-  home.shellAliases = {
-    ls = "ls --color=tty";
-    ll = "ls -lh";
-    la = "ls -lha";
-    py = "python";
-  };
   programs = {
     git.settings.user.email = "kamiduki_0@outlook.com";
 
-    direnv.enable = true;
     bun.enable = true;
     fish.enable = true;
     jujutsu.enable = true;

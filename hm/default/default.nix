@@ -13,7 +13,7 @@
     ./millennium
     ./yazi
     ./niri
-    ./neovim
+    ./papervim
     ./zen-browser
     ./sops
     ./ghostty
@@ -24,6 +24,13 @@
     pointerCursor = {
       enable = true;
       gtk.enable = true;
+    };
+    shellAliases = {
+      ls = "ls --color=tty";
+      ll = "ls -lh";
+      la = "ls -lha";
+      py = "python";
+      nvim = "papervim";
     };
   };
   xdg = {
