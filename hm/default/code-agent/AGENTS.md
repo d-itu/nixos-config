@@ -4,9 +4,11 @@
 - Don't edit project `AGENTS.md` if not required.
 - Never modify anything out of the project directory.
 - Never install dependencies globally or system-wide.
+- Never add regression tests unless required.
 
 ## Language Specific
 ### Rust
+- Use `cargo clippy` to lint and `cargo fmt` to check format.
 - When introducing dependencies, use `cargo add`. Don't edit `Cargo.toml` directly.
 1. Don't use paths begin with `std::` or `core::`. Always import them. E.g.
     ```rust
