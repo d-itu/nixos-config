@@ -252,7 +252,7 @@
         "url": "https://devimages-cdn.apple.com/design/resources/download/NY.dmg"
       }
     },
-    "papervim": {
+    "papervim-dev": {
       "flake": false,
       "locked": {
         "lastModified": 1795524787,
@@ -286,22 +286,6 @@
         "type": "github"
       }
     },
-    "remote_pi": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1794859492,
-        "narHash": "sha256-/G80lCmL/3ENjaWJEBRClcKX1GXTOaLEj1ToiluWwc8=",
-        "owner": "jacobaraujo7",
-        "repo": "remote_pi",
-        "rev": "3234007bbdf06405aa75667e2c2ed7872ce0bff3",
-        "type": "github"
-      },
-      "original": {
-        "owner": "jacobaraujo7",
-        "repo": "remote_pi",
-        "type": "github"
-      }
-    },
     "root": {
       "inputs": {
         "apple-fonts": "apple-fonts",
@@ -312,9 +296,8 @@
         "millennium-material-theme": "millennium-material-theme",
         "nixpkgs": "nixpkgs",
         "noctalia-official-plugins": "noctalia-official-plugins",
-        "papervim": "papervim",
+        "papervim-dev": "papervim-dev",
         "pi-web-access": "pi-web-access",
-        "remote_pi": "remote_pi",
         "rust-overlay": "rust-overlay",
         "snowflake-plymouth": "snowflake-plymouth",
         "sometimes": "sometimes",
