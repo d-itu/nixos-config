@@ -57,10 +57,6 @@
       url = "github:nicobailon/pi-web-access?rev=d47dc040552505e3b135d0136a0b15eaf4bdba52";
       flake = false;
     };
-    remote_pi = {
-      url = "github:jacobaraujo7/remote_pi";
-      flake = false;
-    };
     millennium-material-theme = {
       url = "github:kuska1/Material-Theme";
       flake = false;
@@ -97,7 +93,6 @@
       pi-web-access,
       sometimes,
       drift,
-      remote_pi,
       snowflake-plymouth,
       ...
     }:
@@ -132,10 +127,6 @@
             drift = callPackage ./pkgs/drift.nix { src = drift; };
             bunModules = callPackage ./pkgs/bunModules.nix { };
             mkNoctaliaPlugin = callPackage ./pkgs/mkNoctaliaPlugin.nix { };
-            remote_pi-extension = callPackage ./pkgs/remote_pi-extension.nix {
-              src = "${remote_pi}/pi-extension";
-            };
-            cockpit_server = callPackage ./pkgs/cockpit_server.nix { src = remote_pi; };
             anaki = callPackage ./pkgs/anaki.nix { };
             vera20k-unwrapped = callPackage ./pkgs/vera20k-unwrapped.nix { };
             vera20k = callPackage ./pkgs/vera20k.nix { };
@@ -209,7 +200,6 @@
           blink-cmp-fuzzy = rustPkg final.blink-cmp-fuzzy;
           drift-player = localPackages.drift;
           inherit (localPackages) qogir-cursors millennium-material-theme papervim;
-          cockpit_server = localPackages.cockpit_server.override { anaki = rustPkg localPackages.anaki; };
           vimPlugins = lib.recursiveUpdate final.vimPlugins {
             papervim = final.vimUtils.buildVimPlugin {
               pname = "papervim";
@@ -271,7 +261,6 @@
               pi-math
               pi-subagents
               ;
-            remote_pi = localPackages.remote_pi-extension;
           };
           noctaliaPlugins =
             map
