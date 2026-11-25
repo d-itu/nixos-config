@@ -53,10 +53,6 @@
       url = "git+file:///home/kamiduki/repo/lua/papervim?rev=ea3962dfb4acf3dcc64ee5f5dc5c4fe0db5101c4";
       flake = false;
     };
-    pi-web-access = {
-      url = "github:nicobailon/pi-web-access?rev=d47dc040552505e3b135d0136a0b15eaf4bdba52";
-      flake = false;
-    };
     millennium-material-theme = {
       url = "github:kuska1/Material-Theme";
       flake = false;
