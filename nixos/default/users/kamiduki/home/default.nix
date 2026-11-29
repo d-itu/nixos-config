@@ -36,7 +36,6 @@
       localsend
     ];
     sessionVariables = {
-      MANPAGER = "nvim +Man!";
       NIXOS_OZONE_WL = 1;
     };
     stateVersion = "26.05";

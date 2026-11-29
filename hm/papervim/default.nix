@@ -14,11 +14,11 @@ in
         { name, config, ... }: {
           options = {
             package = lib.mkOption {
-              type = lib.types.package;
+              type = lib.types.nullOr lib.types.package;
               default = pkgs.vimPlugins.${name};
             };
             config = lib.mkOption {
-              type = lib.types.nullOr lib.types.str;
+              type = lib.types.nullOr lib.types.lines;
               default = null;
             };
             event = lib.mkOption {
@@ -29,9 +29,9 @@ in
               type = lib.types.bool;
               default = config.event != null;
             };
-            compileFlag = lib.mkOption {
-              type = lib.types.str;
-              default = cfg.compileFlag;
+            compileFlags = lib.mkOption {
+              type = lib.types.nullOr lib.types.str;
+              default = cfg.compileFlags;
             };
           };
         }
@@ -58,6 +58,11 @@ in
       package = lib.mkPackageOption pkgs "neovim" { default = "neovim-unwrapped"; };
 
       defaultEditor = lib.mkOption {
+        type = lib.types.bool;
+        default = false;
+      };
+
+      defaultManPager = lib.mkOption {
         type = lib.types.bool;
         default = false;
       };
@@ -94,8 +99,8 @@ in
         default = "";
       };
 
-      compileFlag = lib.mkOption {
-        type = lib.types.str;
+      compileFlags = lib.mkOption {
+        type = lib.types.nullOr lib.types.str;
         default = "-bg";
       };
     };
@@ -127,21 +132,22 @@ in
       };
       plugins =
         cfg.plugins
+        |> lib.filterAttrs (_: { package, ... }: package != null)
         |> lib.mapAttrs' (
-          name:
+          _:
           {
             optional,
-            compileFlag,
+            compileFlags,
             package,
             ...
           }:
           {
-            name = "${cfg.appName}/site/pack/paper/${if optional then "opt" else "start"}/${name}";
+            name = "${cfg.appName}/site/pack/nix/${if optional then "opt" else "start"}/${package.pname}";
             value.source =
-              if compileFlag != null then
+              if compileFlags != null then
                 package.overrideAttrs {
                   postInstall = ''
-                    find $out -type f -name '*.lua' -exec ${lib.getExe luajit} ${compileFlag} {} {} \;
+                    find $out -type f -name '*.lua' -exec ${lib.getExe luajit} ${compileFlags} {} {} \;
                   '';
                 }
               else
@@ -155,9 +161,10 @@ in
           pkgs.neovim-unwrapped
           papervim
         ];
-        sessionVariables = lib.mkIf cfg.defaultEditor {
-          EDITOR = cfg.appName;
-          VISUAL = cfg.appName;
+        sessionVariables = {
+          EDITOR = lib.mkIf cfg.defaultEditor cfg.appName;
+          VISUAL = lib.mkIf cfg.defaultEditor cfg.appName;
+          MANPAGER = lib.mkIf cfg.defaultManPager "${cfg.appName} +Man!";
         };
       };
       xdg = {
@@ -167,8 +174,8 @@ in
         };
         configFile = {
           "${cfg.appName}/init.lua" =
-            if cfg.compileFlag != null then
-              { source = compile cfg.compileFlag (pkgs.writeText "init.lua" cfg.initLua); }
+            if cfg.compileFlags != null then
+              { source = compile cfg.compileFlags (pkgs.writeText "init.lua" cfg.initLua); }
             else
               { text = cfg.initLua; };
         };
@@ -193,8 +200,6 @@ in
                   config,
                   ...
                 }:
-                let
-                in
                 if config != null then
                   ''
                     vim.lsp.config(${toLua name}, ${toLua config})
@@ -209,21 +214,23 @@ in
             (
               cfg.plugins
               |> lib.mapAttrsToList (
-                name:
+                _:
                 {
                   event,
+                  package,
                   config,
                   ...
                 }:
                 let
-                  content = if config == null then "" else config;
+                  load = lib.optionalString (package != null) "vim.cmd.packadd ${toLua package.pname}";
+                  content = lib.optionalString (config != null) config;
                 in
                 if event == null then
                   content
                 else
                   ''
                     lazy(${toLua event}, function()
-                      vim.cmd.packadd ${toLua name}
+                      ${load}
                       ${content}
                     end)
                   ''

@@ -187,7 +187,7 @@
       };
       terminal = {
         name = "Maple Mono";
-        size = 15;
+        size = 14.5;
         package = maple-mono.truetype;
       };
     };

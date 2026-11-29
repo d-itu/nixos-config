@@ -49,10 +49,6 @@
       url = "github:d-itu/flake-plymouth";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    papervim-dev = {
-      url = "git+file:///home/kamiduki/repo/lua/papervim?rev=ea3962dfb4acf3dcc64ee5f5dc5c4fe0db5101c4";
-      flake = false;
-    };
     millennium-material-theme = {
       url = "github:kuska1/Material-Theme";
       flake = false;
@@ -86,6 +82,13 @@
     }@inputs:
     let
       lib = nixpkgs.lib;
+      overlays = [
+        apple-fonts.overlays.default
+        millennium.overlays.default
+        rust-overlay.overlays.default
+        firefox-addons.overlays.default
+        self.overlays.default
+      ];
       mkModules =
         dir:
         builtins.readDir dir
@@ -108,7 +111,15 @@
         builtins.mapAttrs (
           name: pkg: if builtins.hasAttr name inputs then pkg.override { src = inputs."${name}"; } else pkg
         ) packages;
-      overlays.default = import ./defaultOverlay.nix inputs;
+      luarc.x86_64-linux =
+        let
+          pkgs = import nixpkgs {
+            system = "x86_64-linux";
+            inherit overlays;
+          };
+        in
+        pkgs.callPackage ./luarc.nix { };
+      overlays.default = import ./overlay.nix inputs;
       nixosModules = mkModules ./nixos;
       homeModules = mkModules ./hm;
       nixosConfigurations =
@@ -120,13 +131,7 @@
               home-manager.nixosModules.home-manager
               sops-nix.nixosModules.sops
               {
-                nixpkgs.overlays = [
-                  apple-fonts.overlays.default
-                  millennium.overlays.default
-                  rust-overlay.overlays.default
-                  firefox-addons.overlays.default
-                  self.overlays.default
-                ];
+                nixpkgs = { inherit overlays; };
                 home-manager.sharedModules = [
                   zen-browser.homeModules.twilight
                   spicetify-nix.homeManagerModules.spicetify

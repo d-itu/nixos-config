@@ -1,11 +1,9 @@
-local utils = require "papervim.utils"
-
 local fyler = require "fyler"
 
 function _G.fyler_path()
   local url = vim.fn.expand "%"
   local path = url:sub(#"fyler-file://" + 1)
-  return utils.substitute_home(path)
+  return path:gsub("^" .. os.getenv "HOME", "~")
 end
 
 local function hl()
@@ -92,7 +90,3 @@ fyler.setup {
   },
 }
 vim.keymap.set("n", "\\e", fyler.toggle, { desc = "Toggle Explorer" })
-
-
--- trigger callback of `fyler`
-vim.api.nvim_exec_autocmds('BufEnter', {})

@@ -1,5 +1,4 @@
-local icons = require "papervim.icons"
-
+local icons = require "mini.icons"
 local group = require 'papervim.augroup'
 local symbols = require "papervim.symbols"
 

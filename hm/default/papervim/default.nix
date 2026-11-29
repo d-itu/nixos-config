@@ -1,4 +1,12 @@
-{ lib, pkgs, ... }:
+{
+  lib,
+  pkgs,
+  config,
+  ...
+}:
+let
+  cfg = config.programs.papervim;
+in
 {
   programs.papervim = {
     enable = true;
@@ -133,17 +141,35 @@
       nisba
       wgsl
     ];
+
     plugins = {
       nvim-lspconfig = { };
       nvim-treesitter = { };
-      papervim = { };
+      papervim = {
+        package = pkgs.vimUtils.buildVimPlugin {
+          pname = "papervim";
+          version = "0.1.0";
+          src = ./runtime;
+
+          dependencies = [ cfg.plugins.mini-icons.package ];
+        };
+      };
+      papervim-session = {
+        config = builtins.readFile ./plugins/papervim/session.lua;
+      };
+      papervim-ui = { };
+      papervim-picker = {
+        config = builtins.readFile ./plugins/papervim/picker.lua;
+      };
+      papervim-theme = {
+        config = builtins.readFile ./plugins/papervim/theme.lua |> lib.mkBefore;
+      };
       mini-icons = { };
       nvim-autopairs = {
         event = "InsertEnter";
       };
       fyler-nvim = {
         config = builtins.readFile ./plugins/fyler-nvim.lua;
-        event = "BufEnter";
       };
       blink-cmp = {
         config = builtins.readFile ./plugins/blink-cmp.lua;
@@ -154,7 +180,7 @@
       };
       dropbar-nvim = {
         config = builtins.readFile ./plugins/dropbar-nvim.lua;
-        event = "FileType";
+        event = "BufEnter";
       };
       gitsigns-nvim = { };
       nvim-surround = {
@@ -173,10 +199,8 @@
       indentify-nvim = {
         config = builtins.readFile ./plugins/indentify.lua;
       };
+      rose-pine = { };
+      catppuccin-nvim = { };
     };
-    initLua = lib.mkMerge [
-      (builtins.readFile ./init.lua)
-      (lib.mkBefore "vim.cmd.colorscheme 'fruitparade'")
-    ];
   };
 }

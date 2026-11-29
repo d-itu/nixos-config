@@ -68,8 +68,6 @@ in
   vera20k = localPackages.vera20k.override {
     vera20k-unwrapped = rustPkg localPackages.vera20k-unwrapped;
   };
-  lua-format = rustPkg final.lua-format;
-  blink-cmp-fuzzy = rustPkg final.blink-cmp-fuzzy;
   drift-player = localPackages.drift;
   inherit (localPackages) qogir-cursors millennium-material-theme papervim;
   vimPlugins = nixpkgs.lib.recursiveUpdate final.vimPlugins {

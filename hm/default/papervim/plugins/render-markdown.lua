@@ -1,7 +1,3 @@
-local is_tty = require "papervim.ttymode"
-
-if is_tty then return end
-
 require "render-markdown".setup {
   heading = {
     icons = function(ctx)
