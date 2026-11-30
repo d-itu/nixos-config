@@ -114,5 +114,8 @@ in
           pname = name;
           src = "${noctalia-official-plugins}/${name}";
         }
-      );
+      )
+    // {
+      steam-launcher = localPackages.noctalia-steam-launcher;
+    };
 }

@@ -49,6 +49,7 @@ let
   plugins = with pkgs.noctaliaPlugins; [
     wallhaven
     lyrics
+    steam-launcher
     (mkLocalPlugin {
       id = "local/clock";
       name = "Paper Clock";
@@ -174,6 +175,7 @@ in
           providers = {
             session.global = true;
             calculator.global = false;
+            "d-itu/steam:steam".global = true;
           };
         };
         panel = {
