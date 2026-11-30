@@ -211,6 +211,10 @@
         aliases = {
           e = [ "edit" ];
         };
+        remotes = {
+          origin.auto-track-bookmarks = "main|master|v*";
+          upstream.auto-track-bookmarks = "main|master";
+        };
       };
     };
     zathura = {
