@@ -69,7 +69,12 @@ in
     vera20k-unwrapped = rustPkg localPackages.vera20k-unwrapped;
   };
   drift-player = localPackages.drift;
-  inherit (localPackages) qogir-cursors millennium-material-theme papervim;
+  inherit (localPackages)
+    qogir-cursors
+    millennium-material-theme
+    papervim
+    buildNoctaliaPlugin
+    ;
   vimPlugins = nixpkgs.lib.recursiveUpdate final.vimPlugins {
     blink-cmp = (final.vimPlugins.blink-cmp.override { inherit rustPlatform; }).overrideAttrs (attrs: {
       passthru = attrs.passthru // {
@@ -98,17 +103,16 @@ in
       ;
   };
   noctaliaPlugins =
-    map
-      (name: {
-        inherit name;
-        value = localPackages.mkNoctaliaPlugin {
-          pluginName = name;
-          src = "${noctalia-official-plugins}/${name}";
-        };
-      })
+    nixpkgs.lib.genAttrs
       [
         "lyrics"
         "wallhaven"
       ]
-    |> builtins.listToAttrs;
+      (
+        name:
+        localPackages.buildNoctaliaPlugin {
+          pname = name;
+          src = "${noctalia-official-plugins}/${name}";
+        }
+      );
 }

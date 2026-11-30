@@ -28,12 +28,30 @@ let
     // (args.nixos.dark |> nixWallpapers wallpapers-dark)
     // (args.nixos.light |> nixWallpapers wallpapers-light);
 
-  localPlugins = {
-    clock = {
+  mkLocalPlugin =
+    manifest':
+    let
+      manifest = {
+        version = "0.1.0";
+        plugin_api = 32;
+      }
+      // manifest';
+    in
+    pkgs.buildNoctaliaPlugin {
+      pname = baseNameOf manifest.id;
+      inherit manifest;
+      src = pkgs.runCommand "src" { } ''
+        mkdir -p $out
+        cp ${formatToml.generate "plugin.toml" manifest} $out/plugin.toml
+      '';
+    };
+
+  plugins = with pkgs.noctaliaPlugins; [
+    wallhaven
+    lyrics
+    (mkLocalPlugin {
       id = "local/clock";
       name = "Paper Clock";
-      version = "0.1.0";
-      plugin_api = 32;
       icon = "clock";
       widget = [
         {
@@ -41,12 +59,10 @@ let
           entry = ./plugins/clock.luau;
         }
       ];
-    };
-    snowflake = {
+    })
+    (mkLocalPlugin {
       id = "local/snowflake";
       name = "Snowflake";
-      version = "0.1.0";
-      plugin_api = 32;
       icon = "snowflake";
       widget = [
         {
@@ -58,12 +74,7 @@ let
           '';
         }
       ];
-    };
-  };
-
-  plugins = with pkgs.noctaliaPlugins; [
-    wallhaven
-    lyrics
+    })
   ];
   formatToml = pkgs.formats.toml { };
 in
@@ -82,18 +93,12 @@ in
   };
 
   xdg.dataFile =
-    pkgs.lib.mapAttrs' (name: manifest: {
-      name = "noctalia/plugins/${name}/plugin.toml";
-      value.source = formatToml.generate "plugin.toml" manifest;
-    }) localPlugins
-    // (
-      plugins
-      |> map (plugin: {
-        name = "noctalia/plugins/${plugin.pluginName}";
-        value.source = plugin + /share/noctalia/plugins/${plugin.pluginName};
-      })
-      |> builtins.listToAttrs
-    );
+    plugins
+    |> map (plugin: {
+      name = "noctalia/plugins/${plugin.pluginName}";
+      value.source = plugin;
+    })
+    |> builtins.listToAttrs;
 
   sops = {
     secrets = {
@@ -116,13 +121,7 @@ in
   programs.noctalia = {
     systemd.enable = true;
     settings = {
-      plugins.enabled =
-        map (
-          plugin:
-          (plugin + /share/noctalia/plugins/${plugin.pluginName}/plugin.toml |> builtins.readFile |> fromTOML)
-          .id
-        ) plugins
-        ++ pkgs.lib.mapAttrsToList (name: _: "local/${name}") localPlugins;
+      plugins.enabled = map (plugin: plugin.manifest.id) plugins;
       plugin_settings = {
         "noctalia/wallhaven" = {
           browser_placement = "floating";
