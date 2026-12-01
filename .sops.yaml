@@ -5,18 +5,22 @@ keys:
   - &desktop age1v2sqt0q2s4anrxaqvrpr489dkw7xxrhn2g3zz8d42qrcjkku8swqyev07j
 
 creation_rules:
-  - path_regex: home/secrets/id_ed25519
+  - path_regex: hm/default/.*/secrets/.*
     key_groups:
       - age:
           - *admin
           - *kamiduki
+  - path_regex: kamiduki/.*/secrets/.*
+    key_groups:
+      - age:
+          - *admin
+          - *kamiduki
+  - path_regex: kamiduki/.*/id_ed25519
+    key_groups:
+      - age:
+          - *admin
           - *laptop
           - *desktop
-  - path_regex: home/secrets/.*
-    key_groups:
-      - age:
-          - *admin
-          - *kamiduki
   - path_regex: secrets/.*
     key_groups:
       - age:

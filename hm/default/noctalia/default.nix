@@ -102,11 +102,6 @@ in
     |> builtins.listToAttrs;
 
   sops = {
-    secrets = {
-      wallhaven = {
-        sopsFile = ./secrets/secrets.yaml;
-      };
-    };
     templates."noctalia/secrets.toml" = {
       file = formatToml.generate "secrets.toml" {
         plugin_settings = {
