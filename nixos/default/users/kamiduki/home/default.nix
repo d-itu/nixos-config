@@ -88,6 +88,7 @@
       )
       // {
         wallhaven = { };
+        deepseek = { };
       };
   };
 }

@@ -6,6 +6,7 @@
 }:
 let
   cfg = config.programs.papervim;
+  toLua = lib.generators.toLua { };
 in
 {
   options.programs.papervim =
@@ -17,9 +18,28 @@ in
               type = lib.types.nullOr lib.types.package;
               default = pkgs.vimPlugins.${name};
             };
-            config = lib.mkOption {
-              type = lib.types.nullOr lib.types.lines;
+            settings = lib.mkOption {
+              type = lib.types.nullOr lib.types.attrs;
               default = null;
+            };
+            main = lib.mkOption {
+              type = lib.types.nullOr lib.types.str;
+              default =
+                if (config.package != null) then
+                  (
+                    (config.package + /lua)
+                    |> builtins.readDir
+                    |> builtins.attrNames
+                    |> builtins.head
+                  )
+                else
+                  null;
+            };
+            config = lib.mkOption {
+              type = lib.types.lines;
+              default = lib.optionalString (config.settings != null) ''
+                require ${toLua config.main} .setup ${toLua config.settings}
+              '';
             };
             event = lib.mkOption {
               type = lib.types.nullOr (lib.types.either lib.types.str (lib.types.listOf lib.types.str));
@@ -119,7 +139,6 @@ in
           );
         inherit (cfg) appName;
       };
-      toLua = lib.generators.toLua { };
       compile =
         flag: src: pkgs.runCommand (baseNameOf src) { } "${lib.getExe luajit} ${flag} ${src} $out";
       treesitterParsers = pkgs.symlinkJoin {
@@ -156,6 +175,10 @@ in
         );
     in
     lib.mkIf cfg.enable {
+      assertions = lib.mapAttrsToList (name: { main, settings, ... }: {
+        assertion = !(main == null && settings != null);
+        message = "papervim plugin ${name}: 'main' must be a string when 'settings' is not null";
+      }) cfg.plugins;
       home = {
         packages = [
           pkgs.neovim-unwrapped
@@ -223,15 +246,14 @@ in
                 }:
                 let
                   load = lib.optionalString (package != null) "vim.cmd.packadd ${toLua package.pname}";
-                  content = lib.optionalString (config != null) config;
                 in
                 if event == null then
-                  content
+                  config
                 else
                   ''
                     lazy(${toLua event}, function()
                       ${load}
-                      ${content}
+                      ${config}
                     end)
                   ''
               )

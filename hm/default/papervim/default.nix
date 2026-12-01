@@ -6,6 +6,7 @@
 }:
 let
   cfg = config.programs.papervim;
+  toLua = lib.generators.toLua { };
 in
 {
   programs.papervim = {
@@ -198,6 +199,36 @@ in
       };
       indentify-nvim = {
         config = builtins.readFile ./plugins/indentify.lua;
+      };
+      minuet-ai-nvim = {
+        settings = {
+          provider = "openai_fim_compatible";
+          provider_options = {
+            openai_fim_compatible = {
+              model = "deepseek-v4-flash";
+              end_point = "https://api.deepseek.com/beta/completions";
+              api_key = lib.mkLuaInline ''
+                function()
+                  local f = io.open ${toLua config.sops.secrets.deepseek.path}
+                  if not f then return end
+                  local content = f:read "*a"
+                  f:close()
+                  return content
+                end
+              '';
+              name = "Deepseek";
+              stream = true;
+            };
+          };
+          virtualtext = {
+            keymap = {
+              accept = "";
+              accept_line = "<C-S-L>";
+              next = "<C-\\>";
+              prev = "<C-S-\\>";
+            };
+          };
+        };
       };
       rose-pine = { };
       catppuccin-nvim = { };
