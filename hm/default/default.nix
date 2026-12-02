@@ -201,6 +201,13 @@
     };
     fish = {
       interactiveShellInit = builtins.readFile ./fish/interactive.fish;
+      functions = {
+        fish_should_add_to_history = ''
+          string match -qr '^ ' -- $argv[1]; and return 1
+          string match -qr '^rm' -- $argv[1]; and return 1
+          return 0
+        '';
+      };
     };
     jujutsu = {
       settings = {
