@@ -22,6 +22,13 @@ vim.keymap.set({ 'n', 'x' }, '-', '', desc 'Decrease')
 vim.keymap.set('x', 'g+', 'g', desc 'Increase')
 vim.keymap.set('x', 'g-', 'g', desc 'Decrease')
 
+vim.keymap.set('n', '<space>f', function()
+  local v = vim.fn.winsaveview()
+  vim.cmd [[normal! gggqG]]
+  vim.fn.winrestview(v)
+end, { desc = "Format" })
+vim.keymap.set('x', '<space>f', "gq", { desc = "Range Format" })
+
 -- Window Navigation
 vim.keymap.set('n', '<C-h>', '<C-w>h', desc 'Window left')
 vim.keymap.set('n', '<C-j>', '<C-w>j', desc 'Window down')
@@ -34,7 +41,7 @@ vim.keymap.set('n', '<C-Down>', '<cmd>resize -1<CR>', desc 'Resize down')
 vim.keymap.set('n', '<C-Left>', '<cmd>vertical resize +1<CR>', desc 'Resize left')
 vim.keymap.set('n', '<C-Right>', '<cmd>vertical resize -1<CR>', desc 'Resize right')
 
-vim.keymap.set('n', '\\x', function() require "papervim.close_buf"() end, desc 'Close Current Buffer')
+vim.keymap.set('n', '\\x', function() require "papervim.close_buf" () end, desc 'Close Current Buffer')
 
 -- Search
 vim.keymap.set('n', '', function() vim.o.hlsearch = false end, desc 'Disable highlight search')

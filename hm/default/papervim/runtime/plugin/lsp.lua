@@ -50,8 +50,6 @@ vim.keymap.set('n', '<space>e', vim.diagnostic.open_float, { desc = "Show diagno
 
 vim.keymap.set('n', '<space>rn', vim.lsp.buf.rename, { desc = "Rename" })
 vim.keymap.set('n', '<space>ca', vim.lsp.buf.code_action, { desc = "Code Action" })
-vim.keymap.set('n', '<space>f', function() vim.lsp.buf.format { async = true } end, { desc = "Range Format" })
-vim.keymap.set('x', '<space>f', "gq", { desc = "Range Format" })
 
 vim.api.nvim_create_autocmd('LspAttach', {
   group = group,
@@ -61,6 +59,16 @@ vim.api.nvim_create_autocmd('LspAttach', {
     if client:supports_method('textDocument/foldingRange') then
       vim.o.foldmethod = "expr"
       vim.wo.foldexpr = 'v:lua.vim.lsp.foldexpr()'
+    end
+
+    if client:supports_method('textDocument/rangeFormatting') then
+      vim.bo[args.buf].formatexpr = 'v:lua.vim.lsp.formatexpr(#{timeout_ms:250})'
+    end
+    if client:supports_method('textDocument/formatting') then
+      vim.keymap.set("n", " f", function() vim.lsp.buf.format { async = true } end, {
+        desc = "Format",
+        buf = args.buf,
+      })
     end
 
     if client:supports_method('textDocument/documentHighlight') then
