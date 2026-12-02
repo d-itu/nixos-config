@@ -36,11 +36,11 @@ end
 
 local group = require "papervim.augroup"
 
----@param count integer
-local function jump(count)
+---@param dir integer
+local function jump(dir)
   vim.diagnostic.jump {
     severity = max_severity(vim.diagnostic.count(0)),
-    count = count,
+    count = dir * vim.v.count1,
   }
 end
 

@@ -8,7 +8,7 @@ vimUtils.buildVimPlugin {
   src = fetchFromGitHub {
     owner = "papervim";
     repo = "picker";
-    rev = "60c07b7a205b44a89afaa72b42b82b9aeadfc7da";
-    hash = "sha256-ZKwbpfWVkTbAlXY+PAObllE+VFlklc2nr0hz4tWoQm0=";
+    rev = "a52a50e66fb2829c538ef4745d393523de006ad3";
+    hash = "sha256-OY4hQqxeR7ovU2CLrlxPTgEMRENDaJ/aBUstue3iU1o=";
   };
 }
