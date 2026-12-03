@@ -5,19 +5,21 @@
 - Never modify anything out of the project directory.
 - Never install dependencies globally or system-wide.
 - Never add regression tests unless required.
+- Limit each line less than 120 columns in documentations.
+- Don't edit documentations in regular commits.
 
 ## Language Specific
 ### Rust
 - Use `cargo clippy` to lint and `cargo fmt` to check format.
 - When introducing dependencies, use `cargo add`. Don't edit `Cargo.toml` directly.
-1. Don't use paths begin with `std::` or `core::`. Always import them. E.g.
-    ```rust
-        use std::io;
+- Don't use paths begin with `std::` or `core::`. Always import them. E.g.
+  ```rust
+  use std::io;
 
-        enum Error {
-            Io(io::Error);
-        }
-    ```
+  enum Error {
+    Io(io::Error);
+  }
+  ```
 - Use `tombi` to lint and format `toml` files.
 
 ### Nix
