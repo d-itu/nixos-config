@@ -162,6 +162,7 @@ in
 
       shell = {
         font_family = config.gtk.font.name;
+        app_icon_color = "on_surface";
         niri_overview_type_to_launch_enabled = true;
         show_close_buttons = false;
         password_style = "random";
