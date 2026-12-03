@@ -1,5 +1,5 @@
 prefer-no-csd
-screenshot-path "~/screenshot/%Y%m%d-%Hh%Mm%Ssniri.png"
+screenshot-path "~/Pictures/Screenshot/%Y%m%d-%Hh%Mm%Ssniri.png"
 
 input {
   keyboard {
