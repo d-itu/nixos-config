@@ -9,8 +9,8 @@ let
   src = fetchFromGitHub {
     owner = "YuriPlanet";
     repo = "vera20k";
-    rev = "06063ca20563257f217f171af2c360ee6dc48e8a";
-    hash = "sha256-skhGS1y7j6958u/GKXG5wgDgCLPax2CaRPN/7Brsmy8=";
+    rev = "v0.4.4";
+    hash = "sha256-CoL28w8tbm/cs7GVMGilTF+HBzoY8eHLBBE5zuB0t7c=";
   };
   cargoToml = builtins.readFile (src + /Cargo.toml) |> fromTOML;
   package = cargoToml.package;
