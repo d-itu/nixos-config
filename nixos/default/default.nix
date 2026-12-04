@@ -161,6 +161,7 @@
       noto-fonts-cjk-serif
       noto-fonts-color-emoji
 
+      ob-freie
       corefonts
     ];
     enableDefaultPackages = false;

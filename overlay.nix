@@ -74,6 +74,7 @@ in
     millennium-material-theme
     papervim
     buildNoctaliaPlugin
+    ob-freie
     ;
   vimPlugins = nixpkgs.lib.recursiveUpdate final.vimPlugins {
     blink-cmp = (final.vimPlugins.blink-cmp.override { inherit rustPlatform; }).overrideAttrs (attrs: {
