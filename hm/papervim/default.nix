@@ -7,10 +7,55 @@
 let
   cfg = config.programs.papervim;
   toLua = lib.generators.toLua { };
+  optionsInfo =
+    pkgs.runCommand "options_info.json" { }
+      "${lib.getExe cfg.package} -l <(echo 'io.stdout:write(vim.json.encode(vim.api.nvim_get_all_options_info()))') > $out"
+    |> builtins.readFile
+    |> builtins.unsafeDiscardStringContext
+    |> builtins.fromJSON;
 in
 {
   options.programs.papervim =
     let
+      options = lib.types.submodule {
+        options = builtins.mapAttrs (
+          name:
+          {
+            commalist,
+            type,
+            default,
+            ...
+          }:
+          lib.mkOption {
+            type = lib.types.either lib.types.luaInline (
+              if commalist then
+                lib.types.coercedTo
+                  (lib.types.oneOf [
+                    (lib.types.listOf lib.types.str)
+                    (lib.types.attrsOf lib.types.str)
+                  ])
+                  (
+                    value:
+                    lib.concatStringsSep "," (
+                      if builtins.typeOf value == "set" then
+                        lib.mapAttrsToList (name: value: "${name}:${value}") value
+                      else
+                        value
+                    )
+                  )
+                  lib.types.commas
+              else
+                {
+                  boolean = lib.types.bool;
+                  number = lib.types.number;
+                  string = lib.types.str;
+                }
+                ."${type}"
+            );
+            inherit default;
+          }
+        ) optionsInfo;
+      };
       plugin = lib.types.submodule (
         { name, config, ... }: {
           options = {
@@ -114,6 +159,11 @@ in
         default = [ ];
       };
 
+      options = lib.mkOption {
+        type = options;
+        default = { };
+      };
+
       initLua = lib.mkOption {
         type = lib.types.lines;
         default = "";
@@ -207,14 +257,19 @@ in
         initLua =
           [
             (lib.mkBefore (builtins.readFile ./init.lua))
-            (lib.mkBefore ''
+            ''
               vim.lsp.enable ${
                 cfg.lsp
                 |> lib.mapAttrsToList (name: lsp: if lsp.enable then name else null)
                 |> builtins.filter builtins.isString
                 |> toLua
               }
-            '')
+            ''
+            (
+              cfg.options
+              |> lib.filterAttrs (name: value: value != optionsInfo."${name}".default)
+              |> lib.mapAttrsToList (name: value: "vim.o.${name} = ${toLua value}")
+            )
             (
               cfg.lsp
               |> lib.mapAttrsToList (

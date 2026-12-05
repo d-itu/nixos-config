@@ -233,5 +233,90 @@ in
       rose-pine = { };
       catppuccin-nvim = { };
     };
+    options = {
+      clipboard = "unnamedplus";
+
+      mouse = "ar";
+      mousemoveevent = true;
+
+      expandtab = true;
+      shiftwidth = 2;
+      softtabstop = 2;
+
+      number = true;
+      relativenumber = true;
+      numberwidth = 1;
+
+      wrap = false;
+      cursorline = true;
+      showmode = false;
+
+      mousescroll = [
+        "ver:1"
+        "hor:2"
+      ];
+
+      laststatus = 3;
+      showtabline = 2;
+      cmdheight = 0;
+      list = true;
+      listchars = {
+        trail = "·";
+        extends = "󰶻";
+        precedes = "󰶺";
+        nbsp = "±";
+        tab = "󰌒 ";
+      };
+      fillchars = {
+        foldopen = "";
+        foldclose = "";
+        foldsep = " ";
+        foldinner = " ";
+        fold = " ";
+        vert = " ";
+      };
+      guicursor = [
+        "n-v-sm:block"
+        "i-c-ci-ve:ver25"
+        "r-cr-o:hor20"
+        "a:-Cursor/lCursor"
+      ];
+
+      title = true;
+      titlestring = "%t";
+
+      incsearch = true;
+      ignorecase = true;
+      smartcase = true;
+
+      splitright = true;
+      splitkeep = "screen";
+
+      whichwrap = "<,>,[,],b,h,l,s";
+
+      undofile = true;
+      swapfile = false;
+      shada = [
+        "!"
+        "'0"
+        "<0"
+        "@0"
+        "h"
+        "r/tmp/"
+        "r/private/"
+      ];
+
+      spell = true;
+      spelloptions = "noplainbuffer,camel";
+
+      updatetime = 1;
+
+      signcolumn = "yes";
+      statuscolumn = ''%s%l%C%{&number || &relativenumber ? " " : ""}'';
+
+      foldlevelstart = 99;
+      foldtext = "v:lua.require('papervim.fold')()";
+      foldcolumn = "auto";
+    };
   };
 }
