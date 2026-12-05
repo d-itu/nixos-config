@@ -2,8 +2,6 @@
 - Respond in Chinese.
 - Write code comments and documentation in English.
 - Don't edit project `AGENTS.md` if not required.
-- Never modify anything out of the project directory.
-- Never install dependencies globally or system-wide.
 - Never add regression tests unless required.
 - Limit each line less than 120 columns in documentations.
 - Don't edit documentations in regular commits.
